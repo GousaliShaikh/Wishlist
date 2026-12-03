@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dear Santa 💌</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&display=swap">
+<style>
+:root{--bg1:#ffe0ec;--bg2:#d9f3ff;--paper:#fffdf5;--line:#cfe3f5;--ink:#4a2a3a;--muted:#8f4660;--pink:#ff6b9a;--orange:#ffb347;--chip:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#2b1230;--bg2:#10213a;--paper:#3a2744;--line:#4d3a5c;--ink:#ffeef5;--muted:#ffb3cc;--chip:#4a3558}}
+*{box-sizing:border-box}
+html{min-height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+body{margin:0;min-height:100vh;font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);display:flex;flex-direction:column;overflow-x:hidden}
+.wrap{width:100%;max-width:420px;margin:auto;padding:56px 18px 28px;text-align:center;position:relative;z-index:2}
+.mail{font-size:44px;display:block;animation:bob 2.2s ease-in-out infinite}
+.mail.big{font-size:84px}
+h1{font-size:24px;margin:2px 0 14px;line-height:1.3}
+.paper{position:relative;background:var(--paper);border-radius:10px 10px 18px 18px;padding:26px 20px 18px;transform:rotate(-1.2deg);box-shadow:0 10px 0 rgba(255,107,154,.2),0 14px 30px rgba(0,0,0,.12);background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);min-height:230px;animation:pop .7s both}
+.paper:before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(255,179,71,.65);transform:rotate(3deg);border-radius:3px}
+.txt{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:21px;line-height:32px;text-align:left;margin:0}
+.sign{font-family:"Patrick Hand","Comic Sans MS",cursive;font-size:18px;text-align:right;margin-top:12px;color:var(--muted)}
+.row{display:flex;gap:12px;justify-content:center;align-items:flex-start;margin-top:22px;min-height:54px}
+button{font:inherit;font-weight:700;border:0;border-radius:16px;padding:13px 20px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+#yes,#yes3{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;font-size:18px;box-shadow:0 5px 0 #d94a7c}
+.row3{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.row3 button{width:100%;font-size:16px;line-height:1.3}
+#ps{background:var(--chip);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+#yes:active,#yes3:active{transform:translateY(4px);box-shadow:0 1px 0 #d94a7c}
+.slot{display:inline-block}
+#no{background:var(--chip);color:var(--ink);box-shadow:0 5px 0 rgba(0,0,0,.12)}
+#no.fly{position:fixed;z-index:20;transition:left .15s ease,top .15s ease}
+#next,#back{margin-top:20px;background:transparent;color:var(--muted);border:2px dashed var(--muted);font-size:14px;font-weight:500}
+#music{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:30;background:var(--chip);color:var(--ink);padding:8px 14px;font-size:14px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.shop{display:inline-block;margin-top:10px;background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:14px;box-shadow:0 4px 0 #d94a7c}
+.small{font-size:15px;color:var(--muted);margin-top:10px;min-height:22px}
+.memes{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.meme{position:relative;border-radius:18px;padding:18px 14px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 0 rgba(0,0,0,.15);animation:pop .6s both}
+.meme:nth-child(1){background:linear-gradient(135deg,#ff9ac1,#ffb347);transform:rotate(-1.5deg)}
+.meme:nth-child(2){background:linear-gradient(135deg,#7bc8ff,#b69bff);transform:rotate(1.2deg);animation-delay:.2s}
+.meme:nth-child(3){background:linear-gradient(135deg,#7be0c3,#ffe27a);transform:rotate(-1deg);animation-delay:.4s}
+.mt,.mb{font-family:Impact,"Arial Black","Segoe UI",sans-serif;font-size:20px;line-height:1.15;color:#fff;text-transform:uppercase;letter-spacing:.02em;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000}
+.me{font-size:56px;line-height:1.1;margin:6px 0}
+.hid{display:none}
+.pop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.55)}
+.pop.hid{display:none}
+.popbox{position:relative;width:100%;max-width:320px;background:var(--paper);color:var(--ink);border-radius:20px;padding:34px 20px 26px;text-align:center;box-shadow:0 10px 0 rgba(255,107,154,.3),0 14px 30px rgba(0,0,0,.25);animation:pop .4s both}
+.popbox .emo{font-size:40px;display:block}
+.popbox p{font-size:22px;font-weight:700;margin:10px 0 0;line-height:1.35}
+#close{position:absolute;top:8px;right:8px;background:transparent;color:var(--muted);padding:6px 10px;font-size:16px}
+.fall{position:fixed;top:-40px;pointer-events:none;z-index:1;animation:drop linear forwards}
+@keyframes drop{to{transform:translateY(112vh) rotate(300deg)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.85) rotate(-6deg)}}
+@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(1deg)}}
+.paper.shake{animation:shake .4s}
+@media (max-height:700px){.wrap{padding-top:52px;padding-bottom:16px}.mail{font-size:34px}h1{font-size:20px;margin-bottom:10px}.paper{min-height:0;padding:22px 16px 14px}.txt{font-size:19px;line-height:30px}.row{margin-top:14px}#next,#back{margin-top:12px}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+#gift,#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink)}
+#gift{z-index:25;width:100%;border-radius:0;font-size:20px;cursor:default}
+#gift span{font-size:110px;animation:wiggle 1.4s ease-in-out infinite}
+#gift .loading-title{font-size:25px;font-weight:700}
+#gift .loading-subtitle{font-size:16px;opacity:.8}
+#gift .intro-bar{height:14px}
+#introFill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange));transition:width .12s linear}
+#load{z-index:28;font-size:20px;font-weight:700}
+#gift.hid,#load.hid{display:none}
+.bar{width:100%;max-width:280px;height:22px;background:var(--chip);border-radius:12px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange))}
+@keyframes wiggle{0%,60%,100%{transform:none}70%{transform:rotate(-12deg) scale(1.08)}80%{transform:rotate(10deg) scale(1.08)}90%{transform:rotate(-6deg)}}
+/* festive look */
+:root{--bg1:#ffd6d6;--bg2:#d8f5e3;--pink:#e8355f;--orange:#f7931e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#3a0f22;--bg2:#0c2b28}}
+.lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;display:flex;justify-content:space-around;pointer-events:none;z-index:3;border-top:2px solid var(--muted)}
+.lights i{width:9px;height:13px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 10px 2px currentColor;color:#ff4d6d;animation:blink 1.2s ease-in-out infinite}
+.lights i:nth-child(3n+2){background:#ffd23f;color:#ffd23f;animation-delay:.4s}
+.lights i:nth-child(3n){background:#3ddc97;color:#3ddc97;animation-delay:.8s}
+@keyframes blink{50%{opacity:.3}}
+h1{font-size:28px}
+.paper{border:5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(45deg,#e8355f 0 10px,#fff 10px 20px,#1f9d68 20px 30px,#fff 30px 40px) border-box;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.dots.hid{display:none!important}
+.dots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
+.dots b{width:10px;height:10px;border-radius:6px;background:var(--muted);opacity:.35;transition:width .3s}
+.dots b.on{width:28px;background:var(--pink);opacity:1}
+#yes,#yes3,.shop{border-radius:999px}
+#no,#ps{border-radius:999px}
+#yes3{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{filter:brightness(1.15) drop-shadow(0 0 8px var(--orange))}}
+</style>
+</head>
+<body>
+<button id="music" aria-label="Music chalu ya band karein">🔇 Music off</button>
+<div class="pop hid" id="popup" role="dialog" aria-modal="true" aria-labelledby="popmsg">
+  <div class="popbox">
+    <button id="close" aria-label="Band karein">✕</button>
+    <span class="emo" aria-hidden="true">🥹💖</span>
+    <p id="popmsg">Thank you! Bahut bahut shukriya</p>
+  </div>
+</div>
+<div id="gift" role="status" aria-live="polite">
+  <span aria-hidden="true">🎁</span>
+  <div class="loading-title">Wishes loading…</div>
+  <div class="bar intro-bar" aria-hidden="true"><div id="introFill"></div></div>
+</div>
+<div class="hid" id="load" role="status">
+  <div>Childhood closure loading… 🎮</div>
+  <div class="bar"><div id="fill"></div></div>
+  <div id="pct">0%</div>
+</div>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap" id="wrap" inert>
+  <span class="mail" id="mail" aria-hidden="true">💌</span>
+  <h1 id="title"></h1>
+  <div class="dots" id="dots" aria-hidden="true"><b></b><b></b><b></b></div>
+  <div class="paper" id="paper">
+    <p class="txt" id="txt"></p>
+    <a id="shop" class="shop hid" target="_blank" rel="noopener noreferrer"> Click Here </a>
+    <div class="sign">- Aapka Secret Santa receiver 🎅</div>
+  </div>
+  <div class="row" id="row">
+    <button id="yes">Haan, yeh gift pakka! 🙈</button>
+    <span class="slot" id="slot"><button id="no" aria-label="Nahi (yeh button pakadna mushkil hai)">Nahi 🥹</button></span>
+  </div>
+  <div class="row3 hid" id="row3">
+    <button id="yes3">Tussi Maan Jao🥹</button>
+  </div>
+  <div class="small" id="small" aria-live="polite"></div>
+  <button id="next"></button>
+
+  <div class="memes hid" id="thanks">
+    <div class="meme"><div class="mt">Me: didn’t expect anything</div><div class="me">🥹🎁</div><div class="mb">You: *picks my wish* 😭</div></div>
+    <div class="meme"><div class="mt">My inner child right now</div><div class="me">😭🎮</div><div class="mb">Closure unlocked 🔓</div></div>
+    <div class="meme"><div class="mt">Me trying not to cry</div><div class="me">🥲➡️😭</div><div class="mb">Me crying anyway 😭😭</div></div>
+  </div>
+  <div class="memes hid" id="thanksPS">
+    <div class="meme"><div class="mt">Me seeing you pick the PS5</div><div class="me">😳🎮</div><div class="mb">This is my biggest wish 😭</div></div>
+    <div class="meme"><div class="mt">My inner child right now</div><div class="me">🥹🎮</div><div class="mb">Finally gets to play 🎉</div></div>
+    <div class="meme"><div class="mt">Childhood closure</div><div class="me">🔓😭</div><div class="mb">Loading… 100% 🎮</div></div>
+  </div>
+  <button id="back" class="hid">← Wapas wishes dekhiye</button>
+</div>
+<script>
+// Wishes yahan edit kar sakte ho
+var wishes=[
+ "Dear Santa, every year I ask for happiness. This year I’m being specific: PlayStation 5. 🎮",
+ "Dear Santa, my inner child is still waiting for the PlayStation that never arrived. I’m not asking for a PlayStation. I’m asking for childhood closure. 🥹",
+ "Dear Santa, PS5 sleigh mein fit nahi ho raha? No tension. Plan C: EXO Compression T-Shirt (Black/Gold, size M). Gamer baad mein, superhero pehle! 🦸💪✨"
+];
+var links=["","","https://xtremexmartialarts.com/collections/compression-tshirts/products/exo-compression-t-shirt-half-sleeve-black-gold"];
+var wishGrantedUrl="https://www.playstation.com/en-in/ps5/?srsltid=AY6E963DZAc7qvcgpKpCIiSwIjYWewCUpgI49FBN7hgSwBW1CaloXlZB";
+var noLines=["Ek baar phir sochiye na 🥺","Button bhi sharma gaya 🙈","Santa dekh rahe hain 🎅","Thoda sa pyaar dikhaiye 💝","Aap itne kind hain, please 🙏","Chaliye, Haan kar dijiye 😊","Button pakadna mushkil hai 😄"];
+var i=0,n=0,lastFly=0,$=function(id){return document.getElementById(id)};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resetNo(){
+  var b=$("no"),s=$("slot");
+  b.classList.remove("fly");b.style.left=b.style.top="";s.style.width=s.style.height="";n=0;
+}
+// Typewriter: baaki text chhupa rehta hai taaki paper ki height na hile
+var typing=null;
+function type(text){
+  clearInterval(typing);
+  var el=$("txt"),chars=Array.from(text),k=reduce?chars.length:0;
+  var a=document.createElement("span"),b=document.createElement("span");
+  b.style.visibility="hidden";el.textContent="";el.appendChild(a);el.appendChild(b);
+  function step(){a.textContent=chars.slice(0,k).join("");b.textContent=chars.slice(k).join("");if(k++>=chars.length){clearInterval(typing);}}
+  step();typing=setInterval(step,30);
+}
+function show(){
+  $("title").textContent=["Wish 1 🎮","Wish 2 🧸","Wish 3 🦸"][i];
+  Array.from($("dots").children).forEach(function(d,k){d.classList.toggle("on",k===i);});
+  type(wishes[i]);
+  $("next").textContent="Dusra gift dena hai? Wish "+(((i+1)%wishes.length)+1)+" dekhiye →";
+  var a=$("shop");
+  if(links[i]){a.href=links[i];a.classList.remove("hid");}else{a.removeAttribute("href");a.classList.add("hid");}
+  resetNo();
+  $("row").classList.toggle("hid",i===2);$("row3").classList.toggle("hid",i!==2);
+  $("small").textContent=i===2?"Bachpan ka PlayStation abhi bhi intezaar kar raha hai… 🥹":"";
+  var p=$("paper");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");
+}
+
+// "Nahi" button: bhaag jaata hai, par Haan/Next/Music/title ke upar kabhi nahi aata
+function blocked(x,y,w,h){
+  var m=10;
+  return ["yes","yes3","next","back","music","title"].some(function(id){
+    var r=$(id).getBoundingClientRect();
+    if(!r.width){return false;}
+    return x<r.right+m&&x+w>r.left-m&&y<r.bottom+m&&y+h>r.top-m;
+  });
+}
+function fly(e){
+  if(e&&e.cancelable){e.preventDefault();}
+  var now=Date.now();if(now-lastFly<300){return;}lastFly=now;
+  var b=$("no"),s=$("slot");
+  if(!b.classList.contains("fly")){var r0=b.getBoundingClientRect();s.style.width=r0.width+"px";s.style.height=r0.height+"px";}
+  b.classList.add("fly");
+  var w=b.offsetWidth,h=b.offsetHeight,vw=window.innerWidth,vh=window.innerHeight;
+  var px=parseFloat(b.style.left)||-999,py=parseFloat(b.style.top)||-999,x=8,y=8,ok=false;
+  for(var t=0;t<120&&!ok;t++){
+    x=8+Math.random()*Math.max(0,vw-w-16);
+    y=8+Math.random()*Math.max(0,vh-h-16);
+    ok=!blocked(x,y,w,h)&&Math.abs(x-px)+Math.abs(y-py)>90;
+  }
+  b.style.left=x+"px";b.style.top=y+"px";
+  $("small").textContent=noLines[n%noLines.length];n++;
+}
+var no=$("no");
+no.addEventListener("mouseenter",fly);
+no.addEventListener("touchstart",fly,{passive:false});
+no.addEventListener("pointerdown",fly);
+no.addEventListener("click",function(e){e.preventDefault();fly();});
+
+function rain(list,count,min,max){
+  if(reduce){return;}
+  for(var k=0;k<count;k++){
+    var s=document.createElement("div");s.className="fall";s.setAttribute("aria-hidden","true");
+    s.textContent=list[k%list.length];
+    s.style.left=Math.random()*100+"vw";
+    s.style.fontSize=(min+Math.random()*(max-min))+"px";
+    s.style.animationDuration=(3+Math.random()*4)+"s";
+    s.style.animationDelay=(Math.random()*2)+"s";
+    document.body.appendChild(s);
+    setTimeout((function(x){return function(){x.remove()}})(s),9500);
+  }
+}
+
+// Haan / PS5: sirf thank you, rone wala emoji aur memes
+function thanks(ps){
+  $("mail").textContent=ps?"😭🎮":"😭";$("mail").classList.add("big");
+  $("title").textContent=ps?"PS5?! Thank you!! 🎮😭":"Thank you! 🥹 Bahut bahut shukriya";
+  ["dots","paper","row","row3","next","small"].forEach(function(id){$(id).classList.add("hid");});
+  $("thanks").classList.toggle("hid",ps);$("thanksPS").classList.toggle("hid",!ps);
+  $("back").classList.remove("hid");
+  window.scrollTo(0,0);
+  rain(ps?["😭","🎮","🥹","💖","🎮"]:["😭","🥹","💖","😭","✨"],40,24,40);
+}
+function openWishGranted(){window.open(wishGrantedUrl,"_blank","noopener,noreferrer");}
+$("yes").addEventListener("click",function(){openWishGranted();thanks(false);});
+// T-shirt button: product link naye tab mein, saath mein chhota thank you popup
+function closePop(){$("popup").classList.add("hid");$("wrap").inert=false;$("yes3").focus();}
+$("yes3").addEventListener("click",function(){$("popup").classList.remove("hid");$("wrap").inert=true;$("close").focus();openWishGranted();});
+$("close").addEventListener("click",closePop);
+$("popup").addEventListener("click",function(e){if(e.target===this){closePop();}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("popup").classList.contains("hid")){closePop();}});
+// Wishes loading: intro ke baad wishes khud khul jaati hain
+function revealWishes(){
+  $("gift").classList.add("hid");$("wrap").inert=false;show();rain(["🎉","🎁","✨","💖"],30,20,34);
+}
+if(reduce){
+  $("introFill").style.width="100%";revealWishes();
+}else{
+  var introProgress=0;
+  var introTimer=setInterval(function(){
+    introProgress+=2;$("introFill").style.width=introProgress+"%";
+    if(introProgress>=100){clearInterval(introTimer);setTimeout(revealWishes,250);}
+  },35);
+}
+// Dil badal gaya: wapas wishes par
+$("back").addEventListener("click",function(){
+  $("mail").textContent="💌";$("mail").classList.remove("big");
+  ["dots","paper","next","small"].forEach(function(id){$(id).classList.remove("hid");});
+  $("thanks").classList.add("hid");$("thanksPS").classList.add("hid");$("back").classList.add("hid");
+  show();
+});
+$("next").addEventListener("click",function(){
+  i=(i+1)%wishes.length;$("small").textContent="";show();
+});
+
+// Music box: Jingle Bells (public domain melody). Pehli tap/touch par apne aap shuru hota hai.
+var ac=null,playing=false,userOff=false,timer=null;
+var F={C:261.63,D:293.66,E:329.63,F:349.23,G:392};
+var song=[["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
+["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2]];
+function pass(){
+  if(!playing||!ac){return;}
+  var t=ac.currentTime+.05,beat=.36;
+  song.forEach(function(x){
+    var d=x[1]*beat;
+    [1,2].forEach(function(m){
+      var o=ac.createOscillator(),g=ac.createGain();
+      o.type=m===1?"triangle":"sine";o.frequency.value=F[x[0]]*m;
+      var v=m===1?.16:.05;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);
+      g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
+      o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
+    });
+    t+=d;
+  });
+  timer=setTimeout(pass,(t-ac.currentTime)*1000+700);
+}
+function startPlay(){
+  if(playing||userOff||!ac||ac.state!=="running"){return;}
+  playing=true;$("music").textContent="🎵 Music on";pass();
+}
+function tryStart(){
+  if(playing||userOff){return;}
+  try{
+    if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}
+    if(ac.state==="running"){startPlay();}else{ac.resume().then(startPlay,function(){});}
+  }catch(err){$("music").classList.add("hid");}
+}
+function stopPlay(){
+  playing=false;clearTimeout(timer);
+  if(ac){ac.close();ac=null;}
+  $("music").textContent="🔇 Music off";
+}
+$("music").addEventListener("click",function(){
+  if(playing){userOff=true;stopPlay();}else{userOff=false;tryStart();}
+});
+["pointerdown","touchend","click","keydown"].forEach(function(ev){
+  window.addEventListener(ev,function(e){
+    if(playing||userOff){return;}
+    if(e.target&&e.target.closest&&e.target.closest("#music")){return;}
+    tryStart();
+  },true);
+});
+document.addEventListener("visibilitychange",function(){
+  if(!ac){return;}
+  if(document.hidden){ac.suspend();}else if(playing){ac.resume();}
+});
+
+rain(["❄️","❄️","✨"],14,14,26);
+show();
+tryStart();
+</script>
+</body>
+</html>
